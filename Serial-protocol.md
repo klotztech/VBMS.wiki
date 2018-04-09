@@ -8,11 +8,11 @@
 | 6      | Checksum                                  |
 
 ## Frame headers
-| B1 | B2 | Function                                    |
-| -- | -- | ------------------------------------------- |
-| A5 | A5 | Write data/params to BMS                    |
-| 5A | 5A | Read data/params from BMS                   |
-| DB | DB | Write data to the screen/main (?) board     |
+| Header   | Function                                    |
+| -------- | ------------------------------------------- |
+| ``A5A5`` | Write data/params to BMS                    |
+| ``5A5A`` | Read data/params from BMS                   |
+| ``DBDB`` | Write data to the screen/main (?) board     |
 
 ## Live data
 
@@ -157,4 +157,4 @@ Used in ``AtyParam2.java``.
 | 41       | Tire length                                                                        |
 | 42       | Number of pulses per week                                                          |
 | 51 - 74  | Battery internal resistances                                                       |
-| 100      | Runtime (70 - 71 two spaces)                                                         |
+| 100      | Runtime (70 - 71 two spaces)                                                       |
