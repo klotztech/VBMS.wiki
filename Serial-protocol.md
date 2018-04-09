@@ -21,38 +21,38 @@ Used in ``AtyParam2.java``.
 **Bluetooth**: Send ``0xDBDB00000000`` - Returns 140 bytes of data<br>
 **BMS serial port**: Send ``0x5A5A00000000``
 
-| Offset    | Function                                                  | Type    | Unit                      |
-| ---------:| --------------------------------------------------------- |:-------:| -------------------------:|
-| 0 - 3     | Frame Header                                              |         | 0xAA 0x55 0xAA 0xFF       |
-| 4 - 69    | Voltage data                                              |         | 0.000 V                   | 
-| 70 - 73   | Current                                                   | int     | 0.0 A                     | 
-| 74        | Percentage of remaining battery                           | u8      |                           | 
-| 75 - 78   | Battery physical capacity                                 | u32     | .000000 AH                | 
-| 79 - 82   | The remaining battery capacity                            | u32     | .000000 AH                | 
-| 83 - 86   | Total battery cycle capacity                              | u32     | .000AH                    | 
-| 87 - 90   | Accumulated from boot time seconds                        | u32     | S                         | 
-| 91 - 102  | Actual temperature                                        | short   | degree                    | 
-| 103       | Charge mos tube status flag                               | u8      | (after analysis)          |
-| 104       | Discharge mos tube status flag                            | u8      | (after analysis)          |
-| 105       | Balanced status flag                                      | u8      | (resolved below)          |
-| 106 - 107 | Tire length                                               | u16     | MM                        |
-| 108 - 109 | The number of pulses per week                             | u16     | N                         |
-| 110       | Relay switch                                              | u8      | does not show             |
-| 111 - 114 | Current Power                                             | int     | W                         |
-| 115       | Maximum number of monomer strings                         | u8      | None                      |
-| 116 - 117 | The highest monomer                                       | u16     | 0.000V                    |
-| 118       | Lowest monomer string                                     | u8      | None                      |
-| 119 - 120 | Lowest monomer                                            | u16     | 0.000V                    |
-| 121 - 122 | Average                                                   | u16     | 0.000V                    |
-| 123       | The number of effective batteries                         | u8      | S                         |
-| 124 - 125 | Detected discharge tube Voltage between D-S poles         | u16     | 0.0V not to be displayed  |
-| 126 - 127 | Discharge MOS transistor driving voltage                  | u16     | 0.0V not display          |
-| 128 - 129 | Charging MOS tube driving voltage                         | u16     | 0.0V not display          |
-| 130 - 131 | When the detected current is 0, the comparator initial value <br>Control equalization corresponds to 1 equalization                                                            | u16     | is not displayed          |
-| 132 - 135 | (1 - 32 bits corresponds to 1 - 32 string equalization) <br>corresponds to bit 1 displays the color at the corresponding voltage                                                   | u32     |                           |
-| 136 - 137 | The system log is sent to the serial port data <br>0 - 4: Status<br>5 - 9: Battery number<br>10 - 14: Sequential order<br>15: Charge and discharge (1 discharge, 0 charge)    | u16     |                           |
-| 136 - 137 | System logs                                               |         |                           |
-| 138 - 139 | Sum check                                                 | 2 bytes |                           |
+| Offset                 | Function                                                  | Type    | Unit                      |
+| ----------------------:| --------------------------------------------------------- |:-------:| -------------------------:|
+| 0&nbsp;-&nbsp;3        | Frame Header                                              |         | 0xAA 0x55 0xAA 0xFF       |
+| 4&nbsp;-&nbsp;69       | Voltage data                                              |         | 0.000 V                   | 
+| 70&nbsp;-&nbsp;73      | Current                                                   | int     | 0.0 A                     | 
+| 74                     | Percentage of remaining battery                           | u8      |                           | 
+| 75&nbsp;-&nbsp;78      | Battery physical capacity                                 | u32     | .000000 AH                | 
+| 79&nbsp;-&nbsp;82      | The remaining battery capacity                            | u32     | .000000 AH                | 
+| 83&nbsp;-&nbsp;86      | Total battery cycle capacity                              | u32     | .000AH                    | 
+| 87&nbsp;-&nbsp;90      | Accumulated from boot time seconds                        | u32     | S                         | 
+| 91&nbsp;-&nbsp;102     | Actual temperature                                        | short   | degree                    | 
+| 103                    | Charge mos tube status flag                               | u8      | (after analysis)          |
+| 104                    | Discharge mos tube status flag                            | u8      | (after analysis)          |
+| 105                    | Balanced status flag                                      | u8      | (resolved below)          |
+| 106&nbsp;-&nbsp;107    | Tire length                                               | u16     | MM                        |
+| 108&nbsp;-&nbsp;109    | The number of pulses per week                             | u16     | N                         |
+| 110                    | Relay switch                                              | u8      | does not show             |
+| 111&nbsp;-&nbsp;114    | Current Power                                             | int     | W                         |
+| 115                    | Maximum number of monomer strings                         | u8      | None                      |
+| 116&nbsp;-&nbsp;117    | The highest monomer                                       | u16     | 0.000V                    |
+| 118                    | Lowest monomer string                                     | u8      | None                      |
+| 119&nbsp;-&nbsp;120    | Lowest monomer                                            | u16     | 0.000V                    |
+| 121&nbsp;-&nbsp;122    | Average                                                   | u16     | 0.000V                    |
+| 123                    | The number of effective batteries                         | u8      | S                         |
+| 124&nbsp;-&nbsp;125    | Detected discharge tube Voltage between D-S poles         | u16     | 0.0V not to be displayed  |
+| 126&nbsp;-&nbsp;127    | Discharge MOS transistor driving voltage                  | u16     | 0.0V not display          |
+| 128&nbsp;-&nbsp;129    | Charging MOS tube driving voltage                         | u16     | 0.0V not display          |
+| 130&nbsp;-&nbsp;131    | When the detected current is 0, the comparator initial value <br>Control equalization corresponds to 1 equalization                                                            | u16     | is not displayed          |
+| 132&nbsp;-&nbsp;135    | (1&nbsp;-&nbsp;32 bits corresponds to 1&nbsp;-&nbsp;32 string equalization) <br>corresponds to bit 1 displays the color at the corresponding voltage                                                   | u32     |                           |
+| 136&nbsp;-&nbsp;137    | The system log is sent to the serial port data <br>0&nbsp;-&nbsp;4: Status<br>5&nbsp;-&nbsp;9: Battery number<br>10&nbsp;-&nbsp;14: Sequential order<br>15: Charge and discharge (1 discharge, 0 charge)    | u16     |                           |
+| 136&nbsp;-&nbsp;137    | System logs                                               |         |                           |
+| 138&nbsp;-&nbsp;139    | Sum check                                                 | 2 bytes |                           |
 
 ### Charge MOSFET status flag
 | Value     | Type                           |
