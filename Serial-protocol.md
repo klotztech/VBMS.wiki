@@ -6,6 +6,11 @@
 | 3      | Address                                   |
 | 4 - 5  | Data                                      |
 | 6      | Checksum                                  |
+### Checksums
+The checksum is calculated as the byte sum (mod 256) of the frame address and data (see: [AtyMain.java#L365-L379](https://github.com/FastDeath/VBMS/blob/5253c73dd7f125286c00a53a3b242d7c6cc2a611/com/lecheng/hello/ant_bms/AtyMain.java#L365-L379))
+```java
+byte checksum = (byte)((address + data[0]) + data[1]); 
+```
 
 ## Frame headers
 | Header   | Function                                    |
@@ -53,6 +58,22 @@ Used in ``AtyParam2.java``.
 | 136&nbsp;-&nbsp;137    | The system log is sent to the serial port data <br>0&nbsp;-&nbsp;4: Status<br>5&nbsp;-&nbsp;9: Battery number<br>10&nbsp;-&nbsp;14: Sequential order<br>15: Charge and discharge (1 discharge, 0 charge)    | u16     |                           |
 | 136&nbsp;-&nbsp;137    | System logs                                               |         |                           |
 | 138&nbsp;-&nbsp;139    | Sum check                                                 | 2 bytes |                           |
+
+### Checksum
+The checksum is calculated as the sum of all data bytes at offsets 4 to 137 and will be verified as follows (see: [BcService.java#L277-L286](https://github.com/FastDeath/VBMS/blob/5253c73dd7f125286c00a53a3b242d7c6cc2a611/com/lecheng/hello/ant_bms/BcService.java#L277-L286)):
+```java
+int expected = 0;
+for (i = 4; i < 138; i++) {
+    expected += data[i];
+}
+
+int checksum = (data[138] << 8) + data[139]; // big endian
+if (checksum == expected) {
+    // checksum valid
+} else {
+    // checksum invalid
+}
+```
 
 ### Charge MOSFET status flag
 | Value     | Type                           |
